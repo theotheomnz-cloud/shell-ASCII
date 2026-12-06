@@ -1,0 +1,25 @@
+name: Build fakeshell.exe
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer MinGW-w64
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-x86-64
+
+      - name: Compiler en .exe Windows
+        run: x86_64-w64-mingw32-gcc -O2 -static -o fakeshell.exe fakeshell.c -lm
+
+      - name: Publier le .exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: fakeshell-exe
+          path: fakeshell.exe
